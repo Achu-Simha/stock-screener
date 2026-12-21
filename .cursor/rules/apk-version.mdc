@@ -1,0 +1,16 @@
+---
+description: Bump the Streener APK patch version on every change
+alwaysApply: true
+---
+
+# APK version
+
+Every change that affects this app gets a new APK version before the work is finished.
+
+- Increment the last number in `versionName` in `app/build.gradle.kts`. `1.0.2` becomes `1.0.3`.
+- Increment `versionCode` by 1 in the same file.
+- Keep the APK file name `Streener-<versionName>.apk`.
+- Set the Yahoo request user agent to `Streener/<versionName>`.
+- Rebuild with `:app:assembleDebug` so `app/build/outputs/apk/debug/Streener-<versionName>.apk` exists.
+
+Do this even when the user does not mention the version. If they name a version, use that version instead of the next number.
